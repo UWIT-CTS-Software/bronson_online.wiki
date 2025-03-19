@@ -134,13 +134,71 @@ fetch
 
 ### Main.rs
 
+Backend
+    - main()
+    - clone_map(source: HashMap) -> HashMap
+    - handle_connection(stream: TcpStream, cookie_jar: Arc<Jar>, rooms: HashMap) -> Option
+    - process_buffer(buffer: mut [u8]) -> String
+    - find_enclosed(s: String, delimeters: (char,char), include_delim: bool) -> String
+    - print_type_of<T>(_: &T)
+
+JackNet
+    - execute_ping(buffer: mut [u8]) -> String
+    - gen_hostnames(sel_devs: Vec<String?, sel_b: String, bd: BuildingData) -> Vec<String>
+
+ChkrBrd
+    - construct_headers() -> HeaderMap
+    - check_schedule(room: Room) -> String
+    - check_lsm(room: Room) -> String
+
+CamCode
+-- Helpers ------------------------------
+    - dir_exists(path: &str) -> bool
+    - is_this_file(path: &str) -> bool
+    - is_this_dir(path: &str) -> bool
+    - find_files(building: String, rm: String) -> Vec<String>
+    - get_dir_contents(path: &str) -> Vec<String>
+    - get_origin(buffer: mut [u8]) -> String
+-- Handlers -----------------------------
+    - cfm_build_dir(buffer: mut [u8]) -> String
+    - cfm_build_rm(buffer: mut [u8]) -> String
+    - get_cfm(buffer: mut [u8]) -> String
+    - get_cfm_file(buffer: mut [u8]) -> String
+    - get_cfm_dir(buffer: mut [u8]) -> String
+
+Wiki
+    - w_build_articles(buffer: mut [u8]) -> String
+
 ---
 
 ### lib.rs
 
+thread
+serde
+fnBox
+	call_box
+job
+	message
+	worker
+threadpool
+	new
+	execute
+	drop
+		drop
+buildingData
+Building
+PingRequest
+jack_ping
+CFMRequest
+CFMRoomRequest
+CFMRequestFile
+GeneralRequest
+
 ---
 
 ### jack_ping.rs
+
+simple module implementing a ICMP ping using a String as an input.
 
 ---
 
