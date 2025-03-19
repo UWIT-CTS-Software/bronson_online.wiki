@@ -4,11 +4,7 @@ Bronson is a web application designed to be hosted in a UNIX environment. We use
 
 # Frontend
 
----
----
 ## HTML files
-
----
 
 - ### index.html
 Main HTML file, contains the references to all the tool's respective javascript and the default layout for the page onload. It establishes our DOM and the attributes we manipulate accross all the tools.
@@ -39,33 +35,45 @@ These functions are defined in index.html
 These handle the bugreport and the hamburger menu. The animations are defined within the CSS file, along with the buttons and many other aspects.
 
 ---
+
 - ### index_admin.html
 
 A variant file uses J Query to import the above information. The addition here is the implementation of a limited-terminal application in the footnote of the website, used for general maintenance (reload configuration file, etc). This is only accessed when login is labeled as admin.
 
 ---
+
 - ### login.html
 
 Prompts the user with a login pop-up
 
 ---
+
 - ### 404.html
 
 Very simple error page not found redirect
 
 ## Javascript
 
+---
+
 - ### checkerboard.js
+
+---
 
 - ### jacknet.js
 
+---
+
 - ### cc-altmode.js
+
+---
 
 - ### terminal.js
 
+---
+
 - ### wiki.js
 
----
 ---
 
 # Backend
@@ -88,6 +96,3 @@ Very simple error page not found redirect
 
 ### roomConfig.csv
 
----
-
----
