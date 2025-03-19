@@ -54,25 +54,79 @@ Very simple error page not found redirect
 
 ## Javascript
 
+Each tool in Bronson has it's own file that contains it's endpoints with the backend and the HTML for each mode of operation. Note that we do have some legacy/unfinished .js files such as signing.js, wiki.js, and camcode.js. That are not referred to elsewhere in the program but we still feel some desire to flesh these out at some point, upon which this document would be updated to reflect new features (I hope).
+
 ---
 
 - ### checkerboard.js
+
+Uses Time, Cookie objects.
+- run()
+- cb_updateConsole(array)
+- cb_fetchAlertConsole()
+- cb_clearConsole()
+- setChecker()
 
 ---
 
 - ### jacknet.js
 
+Data
+ - CSV_EXPORT obj declared
+ - setCSVExport(hns, ips, rms)
+ - getData()
+ - getBuildingList()
+ - getRooms(buildingName)
+ - getAbbrev(buildingName)
+ - getSelectedDevices()
+ - getSelectedBuilding()
+ - pad(n, width, z)
+
+Export
+- runExport()
+- downloadCsv(data)
+
+Search
+- PingPong(devices, building) 
+- printPingResult(pingResult, building)
+- runSearch()
+
+HTML
+- clearConsole()
+- updateConsole()
+- setJackNet()
+
+
 ---
 
 - ### cc-altmode.js
+
+Data
+ - cfmFiles()
+ - getCFMF(filename, classtype)
+ - downloadFile(s, fn)
+
+HMTL-CFM
+ - getCFMBuildingSelection()
+ - cfmGetBuildingRoom()
+ - setFileBrowser(header, files)
+ - populateFileList(list)
+ - populateDropdown(list)
+ - updateRoomList()
+ - setCrestronFile()
+
+fetch
+ - getCFM_BuildDirs()                     flag: "cfm_build"
+ - getCFM_BuildRooms(sel_building)        flag: "cfm_build_r"
+ - getCFM_FileDirectory(building,rm)      flag: "cfm_c_dir"
+ - getCFM_File(filename)                  flag: "cfm_file"
+ - getCFM_Dir()                           flag: "cfm_dir"
 
 ---
 
 - ### terminal.js
 
----
-
-- ### wiki.js
+- setTerminal()
 
 ---
 
