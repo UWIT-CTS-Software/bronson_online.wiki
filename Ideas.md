@@ -1,0 +1,23 @@
+This page is dedicated to ideas we had for expanding set of tools Bronson started with. The idea is for other students to read through this page and if they see something that seems really interesting to work on then to give some direction / thoughts that we had on how to go about it. By no means are you required to do any of this as described here. This is just a light-hearted suggestion box.
+
+# Wiki
+
+This was going to be one of the original tools. However, it is easy to see how this could quickly culminate in a lot of maintenance work. The wiki you are reading now has kind of taken over this idea. Initially, we had the idea of creating a tool to help students troubleshoot or remember something that they forgot. Full range of topics from "How to replace this projector model?" to "missing sound from laptop source Trouble shooting list." A way to search through these resources would be wonderful as well! Right? well that is a lot of work to make all of that documentation. So instead we wanted to make a markdown editor and a window to view a set of md files. Where a user would have the ability to create a md file and upload it to the web server and all the other users will have the ability to view it and/or edit it. Allowing everyone to passively work on guides for each other and build out a robust knowledge base. A beautiful thought huh. There are many problems. 
+
+## Security Questions
+In the above explanation we have a file written by a user and uploaded to the data center. That file could hypothetically contain anything and would be accessible to everyone who accesses it through the website. That feels like we need some safeguards in place here. Along with the networking problem of allowing people to upload any number of .md files to the data center, which will not be an easy sell if there are no security considerations. Especially if there is integration with photos, which would be paramount to designing a wiki that is helpful for our classroom technicians. 
+
+# Q-SYS CamCode
+
+This was Camerons original idea for CamCode, where we would make some kind of interface to generate Q-SYS files for a given room. We hand it model numbers and it compiles a relevant package. The problem with this is that Q-SYS room design is not something we are super familiar and has some proprietary problems with. 
+
+We contemplated going around this in someway and looking at bit patterns for assembled Q-SYS projects but that would be a really intensive amount of work.
+So instead, CamCode was adjusted to be a code database for the Crestron systems on campus. However there are going to be more and more Q-SYS systems employed on campus and it may be worth making a new Q-SYS side of CamCode at some point.
+
+
+# General UI Ideas
+The dashboard. Specifically had some ideas, where we were thinking of caching every recent request and making some kinda feed for it that is live / persistent. I also liked the idea of including some broadcast mechanism that allowed full-timers to display bulletin announcements on the dashboard. (One idea included using the banner as a news station headline feed).
+
+Re design of every tool is on the table, love the idea of someone making the website look way better than it's current iteration. Just make a new branch for UI. 
+
+ 
