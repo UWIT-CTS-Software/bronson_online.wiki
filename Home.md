@@ -1,6 +1,6 @@
 Welcome to the bronson_online wiki!
 
-This project was started during the summer of 2025 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool.
+This project was started during the summer of 2025 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool of their own design. Another section of this wiki is dedicated to other ideas that we never implemented for whatever reason, to help inspire new students with a intermediate programing knowledge-base. 
 
 # Tools
 
@@ -200,16 +200,36 @@ fn cfm_build_dir(_buffer: &mut [u8]) -> String {
     return json_return.to_string();
 }
 ```
-This is the function that is called when the backend receives the header 'cfm_build'. We parse the input with a helper input and then prep a list of directories to send back as a json.
+This is the function that is called when the back-end receives the header 'cfm_build'. We parse the input with a helper input and then prep a list of directories to send back as a json.
 
-For more complicated calls through 3rd parties API's refer to Checkboard to see how to approach that.
+This is where you need to work on your back-end functionality, when you change something here you need to restart the program and recompile the whole project. Which is a little different as when tweaking the front-end we just need to refresh the page. But one of the reasons I think starting on the front-end first is important is because we are now receiving flags related to this new tool and we can start working on functionality and using 'println!()' statements to debug and what not. We should implement more strict logging mechanisms but that is a topic for the further development page.
+
+For more complicated calls through 3rd parties API's refer to Checkerboard to see how to approach that.
 
 5. Return to front end
 
-Now that we have front end back end communication we can start processing everything on the front end to display our data how we want and whatever other transformations we may want to make. This is where you are kinda of on your own with whatever tool you are making. Keep in mind that changing a header on the frontend means changing it on the back as well.
+Now that we have front end back end communication we can start processing everything on the front end to display our data how we want and whatever other transformations we may want to make. This is where you are kinda of on your own with whatever tool you are making. Keep in mind that changing a header on the front-end means changing it on the back as well.
 
 6. Polish
 
 When you have your baseline functionality where you want it, now is the time to make the presentation a bit more professional. This is working in HTML/CSS and will be just a matter of personal style. I challenge you to throw things at the wall and see what sticks and have some fun! I hope this guide helps understand this project and how it is structured and how to add to it as well.
 
 I recognize that the way things are working here may not be structured in the best way possible, and I welcome any changes to our previous versions as there will always be ways to improve these things.
+
+7. Make a report for approval
+
+This is very important. Updating Bronson is not an easy task for us as it is never installed by us nor do we have access to the data center in which it is running inside. Because of this, any future updates need to be written out in a thoughtful way that explains what the new tool is doing, what it is accessing, including system space (ex: CamCode uses a local directory of code labeled "CFM_Code" and is not included in this repository.) and out of network calls or API calls to third party systems (ex: Checkerboard with LSM and 25Live). All of this needs to be prepared and organized for the network people.
+
+9. Update Documentation!!!
+
+We want this place to be useful and if something is out of date then this page, the page loses trust and it falls out of support and fades away. That would be a bummer as it is a great project to work on and get noticed by employers. Working on this project can teach you a lot of things without the stress of needing to worry about laying the ground works for an entire project yourself but is structured in such away where you can start to conceptualize making your own much projects outside of this (hopefully).
+
+Writing documentation can be boring but it is really nice to write out all the components and help prepare those who come after you how to build something on top of what you have done. People will ask you questions about this project if you choose to work on it and it will help commit the details to memory. This project is also a lot of things to keep track of! (to me at least). Stay organized throughout the process and this will not be an issue at all, in some cases you may can just copy and paste the comments from your code. Just please make sure it is accurate to what is actually happening in the code. 
+
+This is the very last thing before merging with main for a very good reason. As you are writing code things can change, even dramatically. Wait until you have a build that you are ready to throw on the data center. It takes awhile to update it and it is good practice, while writing documentation out for this I have discovered many many many things that I wanted to change. It is a good review tool as well as lowering the cost of maintenance in the future by those with fresh eyes.
+
+10. Merge with Main
+
+You're branch can now be deleted! Success!
+
+---
