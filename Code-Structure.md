@@ -18,7 +18,7 @@ We define the head and body of the page to follow this archetecture:
                 1. message_header
                 2. tab_row
                     1. DBButton
-                    2. CBuUtton
+                    2. CBButton
                     3. JNButton
                     4. CCButton
 2. bug_report_modal
@@ -135,35 +135,67 @@ fetch
 ### Main.rs
 
 Backend
+
     - main()
+
+When the program is started we extract secret keys from our file (not found in the repo for obvious reasons). We process the possible flags for how the application will run, local, public, and debug. Then we generate the room hash map as variable 'rooms'. Then we start the TcpListener for public/private address. Private address is used for developing and testing. It uses '127.0.0.1::7878' and we use that to connect to the application. When it's public we use the IP given on the network, which will need to be given a redirect by networking. We now initialize our thread pool and our cookie jar.\
+We then have the thread listener waiting for new incoming connections to which it provides cookies, a stream, and a clone of rooms and keys.
+
+    - gen_hashmap() -> HashMap<String, Room>
+
+Loads a hashmap of relevant data of the rooms using both the room.csv and the campus.csv file.
+
     - clone_map(source: HashMap) -> HashMap
+
     - handle_connection(stream: TcpStream, cookie_jar: Arc<Jar>, rooms: HashMap) -> Option
+
     - process_buffer(buffer: mut [u8]) -> String
+
     - find_enclosed(s: String, delimeters: (char,char), include_delim: bool) -> String
+
     - print_type_of<T>(_: &T)
 
 JackNet
+
     - execute_ping(buffer: mut [u8]) -> String
+
     - gen_hostnames(sel_devs: Vec<String?, sel_b: String, bd: BuildingData) -> Vec<String>
 
+
 ChkrBrd
+
     - construct_headers() -> HeaderMap
+
     - check_schedule(room: Room) -> String
+
     - check_lsm(room: Room) -> String
 
 CamCode
+
 -- Helpers ------------------------------
+
     - dir_exists(path: &str) -> bool
+
     - is_this_file(path: &str) -> bool
+
     - is_this_dir(path: &str) -> bool
+
     - find_files(building: String, rm: String) -> Vec<String>
+
     - get_dir_contents(path: &str) -> Vec<String>
+
     - get_origin(buffer: mut [u8]) -> String
+
 -- Handlers -----------------------------
+
     - cfm_build_dir(buffer: mut [u8]) -> String
+
     - cfm_build_rm(buffer: mut [u8]) -> String
+
     - get_cfm(buffer: mut [u8]) -> String
+
     - get_cfm_file(buffer: mut [u8]) -> String
+
     - get_cfm_dir(buffer: mut [u8]) -> String
 
 Wiki
@@ -174,24 +206,36 @@ Wiki
 ### lib.rs
 
 thread
+
 serde
+
 fnBox
 	call_box
+
 job
 	message
 	worker
+
 threadpool
 	new
 	execute
 	drop
 		drop
+
 buildingData
+
 Building
+
 PingRequest
+
 jack_ping
+
 CFMRequest
+
 CFMRoomRequest
+
 CFMRequestFile
+
 GeneralRequest
 
 ---
