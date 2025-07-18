@@ -1,5 +1,13 @@
 This page is dedicated to ideas we had for expanding set of tools Bronson started with. The idea is for other students to read through this page and if they see something that seems really interesting to work on then to give some direction / thoughts that we had on how to go about it. By no means are you required to do any of this as described here. This is just a light-hearted suggestion box.
 
+# Team Dynamix Tickets
+
+There is an API for Team Dynamix however we are on linux as a host and Team Dynamix utilizes a .NET framework and may be tricky to get working. But having a ticket feed that relies on that rather than the email based updates would be significant. The email updates have a bit of delay getting to us so this would be great but would require substantial work.
+
+# Exchange Calendar
+
+This would also be a great addition to the dashboard, giving us a wonderful place to see agendas for a given day. This is also complicated due to the Microsoft integration.
+
 # Wiki
 
 This was going to be one of the original tools. However, it is easy to see how this could quickly culminate in a lot of maintenance work. The wiki you are reading now has kind of taken over this idea. Initially, we had the idea of creating a tool to help students troubleshoot or remember something that they forgot. Full range of topics from "How to replace this projector model?" to "missing sound from laptop source Trouble shooting list." A way to search through these resources would be wonderful as well! Right? well that is a lot of work to make all of that documentation. So instead we wanted to make a markdown editor and a window to view a set of md files. Where a user would have the ability to create a md file and upload it to the web server and all the other users will have the ability to view it and/or edit it. Allowing everyone to passively work on guides for each other and build out a robust knowledge base. A beautiful thought huh. There are many problems. 
