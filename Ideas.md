@@ -2,7 +2,7 @@ This page is dedicated to ideas we had for expanding set of tools Bronson starte
 
 # Broadcast Help Requests
 
-If a tech is struggling on an active ticket that is time sensitive and needs assistance, they could be able to send out a 'mini' ticket that is placed on the dashboard. This can be used by full timers as well for something where they just need extra hands. A list of these can be displayed on the dashboard and allow users to 'check-in' to it as a 'I am heading to this location.' These requests would be emptied at the end of the day (thus the mini ticket). Admins would have the ability to delete requests in this field, (in the event of abuse).
+If a tech is struggling on an active ticket that is time sensitive and needs assistance, they could be able to send out a 'mini' ticket that is placed on the dashboard. This can be used by full timers as well for something where they just need extra hands. A list of these can be displayed on the dashboard and allow users to 'check-in' to it as a 'I am heading to this location.' These requests would be emptied at the end of the day (thus the mini ticket). Admins would have the ability to delete requests in this field, (in the event of abuse). This would require persistent dashboard updates.
 
 Not sure how useful this would be as this is exactly why we have a teams chat.
 
