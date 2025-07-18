@@ -1,5 +1,9 @@
 This page is dedicated to ideas we had for expanding set of tools Bronson started with. The idea is for other students to read through this page and if they see something that seems really interesting to work on then to give some direction / thoughts that we had on how to go about it. By no means are you required to do any of this as described here. This is just a light-hearted suggestion box.
 
+# Student Lead Tools
+
+There is a designated student lead tech, who is in charge of working with student for scheduling their shifts. The current standard procedure is to have a shared excel spreadsheet that everyone has access to. We could make this a graphical interface and remove some of the hassle in this process. This could also be displayed on the dashboard and allow techs to check in there. We currently have a Power Automate tool made by Alex that works in Teams to ping people when they check in on teams for the duration of their shift when tickets come in.
+
 # Team Dynamix Tickets
 
 There is an API for Team Dynamix however we are on linux as a host and Team Dynamix utilizes a .NET framework and may be tricky to get working. But having a ticket feed that relies on that rather than the email based updates would be significant. The email updates have a bit of delay getting to us so this would be great but would require substantial work.
