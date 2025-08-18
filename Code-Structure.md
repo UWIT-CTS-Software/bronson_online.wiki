@@ -2,23 +2,51 @@ Bronson is a web application designed to be hosted in a UNIX environment. We use
 
 # Back-end
 
-## The Data
-We are pulling data from a handful of places such as the Talem3 LSM API and sending ICMP ping requests. We also have a handful of pre-built files (json and csv) detailing campus schedules and inventory. The inventory has been lifted from our database in Talem3 LSM API and requires manual updates. This is something we wish to change and automate. Same problem with the room schedules, however as of this month, LSM can now access the 25Live schedule and we will be implementing that functionality at some point.
+## Database
+With the most recent updates, we have introduced the use of a PostgreSQL database managed managed with diesel tools. This introduction gives us secure persistent storage. This database replaces our hash-map from previous versions and introduces a different structure to what we have been using previously.
 
-We take the data listed above and compile them into a hash-map on compilation. This hash-map has grown quite large and has some issues with persistence. Thus why we are moving forward with a database implementation (with PostgreSQL and Diesel). However the general structure will remain the same.
+<div align=center>
+<img width="900" height="600" align=center alt="bronson-db_custom_data" src="https://github.com/user-attachments/assets/0697ad65-e250-4508-9b1a-6e42132fef40" />
+</div>
 
-### Hash-map
-![image](https://github.com/user-attachments/assets/5ca19206-013e-44eb-9120-0d3c34a8c49e)
+With this change we have introduced custom data types inside the database, ip_address, hostname, and device_type, as shown above. Hostnames are assembled from a wide variety of variables and these types give us needed footholds to be able to quickly assemble thing using data we have such as device counts.
+Every room has an array of ip_address which contains a 'hostname' type and a string for the actual IP address. When bronson starts these values are initialized to 'x' by default. 
 
-The image above is an example of an entry of the hash-map. We have every building in campus and use it's building abbreviation to grab the building object. Within this object we have a handful of fields. such as it's name and the LSM name (used for LSM API calls) and array of room objects. The room objects have a couple of fields for wether or not is available, last time it was checked (when we instantiate an entry we default to "2000-01-01") and if it is general pool (otherwise it is department owned). Then a nested array of hostnames and IP's. The hostnames are generated at compile time using our inventory file and the IP's are loaded with 'x'. Then the name of the room "BuildingAbbrev room###", whether it's been checked in the last 30 days, and then a array for the schedule for that given day, finally followed by the next time it's availability changes.
+### Diesel (Setting the Database)
 
-The database we will be implementing follows the same structure but instead of nesting objects we will be using relational tables.
+Diesel is an ORM (Object-Relational Mapping) and query builder for Rust (diesel.rs). This allows us to use structs defined in 'models.rs' to build the database when running the application. These structs are defined as follows:
+- DB_Hostname
+- DB_IpAddress
+- DB_Room
+- DB_Building
+- DB_User
+- DB_Key
+- DB_DataElement
+- DeviceType (This is an enum)
 
-### Threading
+When interacting with the database we use these structs to pack updates and diesel's library to pass them into the database. Diesel requires some configuration and setup when Bronson is initially installed. We have automated this using a rust crate called 'diesel_migrations' in 'main.rs.' This utilizes a '.env' file manually loaded with Database information. This creates the database and the tables but does NOT populate them. We have a function defined in 'lib.rs' to initialize and empty database using the structs listed above. We utilize local JSON files to provide the initial information to populate the database.
+
+### JSON/CSV Files (Populating the Database)
+
+We have a handful of JSON and CSV files that the back-end will parse and use to populate the database on first run. The files used to populate the database are as follows:
+- BLDG_JSON: "/data/buildings.json" (Populates the buildings table)
+- ROOM_CSV: "/data/roomConfig_agg.csv" (Populates the room schedule array in the rooms table)
+- CAMPUS_CSV: "/data/campus.csv" (Populates the device information for each room, this is how host-name generation receives information)
+- USERS: "/data/users.json" (UNTRACKED, this contains usernames and their respective permissions)
+- KEYS: "/data/keys.json" (UNTRACKED, this contains API keys for various tools)
+- TSCH_JSON: "/data/techSchedule.json" (UNUSED, this contains all the tech schedules, this is also something that will change with time. We currently just have a string in a massive one-liner for some reason, this needs changed.)
+
+There are some downfalls with these JSON/CSV files, for instance, our rooms change. Because these files were built manually (or semi-manually with a python script) we need to update the corresponding CSV with changes. We are working on ways to update these files and their contents in a more painless manner.
+
+### External Data Points
+
+We are pulling data from a handful of places such as the Talem3 LSM API and sending ICMP ping requests. The LSM API is utilized in Checkerboard and the Leader board. These calls required the creation of API endpoints for our instance. We made three for the leader board (7 Days, 30 Days, and 90 Days) when the front end calls for leader board, it grabs all three of these endpoints and packs it into a JSON and sent along. Checkerboard is a bit more involved as we are now updating fields inside the database. Checkerboard takes the LSM name for a given building and returns an array of JSON that is parsed into the database and sent to the front end. While the back-end parses this information it also updates that buildings total room count and it's checked room count (This is pulled when a user loads the dashboard).
+
+## Threading
 
 On the back-end we have a thread-pool that listens for users and serves them HTML/JavaScript, these threads also make calls to external API's and carryout the act of pinging. At the moment we have six threads and when the server is started it mounts to a given IP address. Where we have a stream listener for HTTP requests.
 
-### Requests
+## Requests
 The back-end receives requests with a field that indicates a file or a function that packed and sent to the front end. These generally look like sending updated versions of the hash-map as described above. We pull the building object out of the hash-map and update the necessary fields with the results from an API call / ping. We pack this into a JSON struct and send it on. However camcode operates a little differently as it is just a code database for files.
 
 # Front-end
