@@ -2,6 +2,10 @@ This page is dedicated to ideas we had for expanding set of tools Bronson starte
 
 Quick note about formatting, because there is limited real estate in the header. We would like to keep it's size where it is. As soon as the 'Bronson' logo starts getting it's height extended by additions, something is wrong. You may notice that there is a bit of a gap between the header message and the tabs, this is because I want to reserve that space for additional tools. They can stack (z-index on new tab_rows), this will allow for much more tools without making it look ugly or squished.
 
+# PC Spare-Tracker
+
+We do not want to remove the need for using LSM as that is how we are doing room checks (plus we like LSM, also we don't have write access). However it would still be helpful to see our spares and where they are as they are a frequently used item, the user will still need to open LSM and move it manually from there. Having a place in the dashboard would be cool to see where they are currently deployed and how many we have in I.T. ready to go. The hope is this will make people update LSM to make sure it is up to date.
+
 # Broadcast Help Requests
 
 If a tech is struggling on an active ticket that is time sensitive and needs assistance, they could be able to send out a 'mini' ticket that is placed on the dashboard. This can be used by full timers as well for something where they just need extra hands. A list of these can be displayed on the dashboard and allow users to 'check-in' to it as a 'I am heading to this location.' These requests would be emptied at the end of the day (thus the mini ticket). Admins would have the ability to delete requests in this field, (in the event of abuse). This would require persistent dashboard updates.
