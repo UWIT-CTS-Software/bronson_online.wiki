@@ -4,7 +4,7 @@ Quick note about formatting, because there is limited real estate in the header.
 
 # PC Spare-Tracker
 
-We do not want to remove the need for using LSM as that is how we are doing room checks (plus we like LSM, also we don't have write access). However it would still be helpful to see our spares and where they are as they are a frequently used item, the user will still need to open LSM and move it manually from there. Having a place in the dashboard would be cool to see where they are currently deployed and how many we have in I.T. ready to go. The hope is this will make people update LSM to make sure it is up to date.
+We do not want to remove the need for using LSM as that is how we are doing room checks (plus we like LSM, also we don't have write access). However it would still be helpful to see our spares and where they are as they are a frequently used and moved, the user will still need to open LSM and move it manually from there. Having a place in the dashboard would be cool to see where they are currently deployed and how many we have in I.T. ready to go. The hope is this will make people update LSM to make sure it is up to date.
 
 # Broadcast Help Requests
 
