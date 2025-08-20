@@ -1,5 +1,7 @@
 We really want this project to continue growing and become a daily utility for I.T. and we wanted to design this in such a way where we tab has it's own scope of functionality. We have a bit of a procedure laid out if you have an idea. We recommend thinking about the daily to-do and ways you can make your life easier and the lives of the people you are working with and direction will come.
 
+NOTE: The following guide was written long ago and Bronson has gone through a series of serious structural changes and this page needs updated to reflect the new changes and to integrate other aspects that were glossed over such as creating new API endpoints in LSM. One of the biggest changes is the use of a PostgreSQL, changing many things and how to go about updating/adding features in Bronson.
+
 ## Define your tool
 It is extremely helpful to know what you are asking and what you want back. For JackNet, we know what devices we want to look for and we know where. So we have an input for those things. This is why we have a JSON to define our domain of input. Then we know that we will get back a list of hostnames and a list of ip-addresses. How will this app look? what kind of input techniques make sense? A dropdown menu or a checkbox? What API's are you trying to use and what exactly do you need from them to do what you want to do. How will you handle these requests? Writing this all out before you get in the code will help alot.
 
