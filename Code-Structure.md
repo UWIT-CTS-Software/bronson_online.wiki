@@ -141,5 +141,43 @@ Making an easy to read visualization of a room and it's contents and whether or 
 
 This is probably the simplest tool in the suite as it effectively is a locked down file browser where the user is only allowed to download files from it. The back-end just navigates through the directory and returns lists of directories that get formulated into the drop down that the user sees. When a building is selected, it sends a call to the back end to get the directories within that building and then loads the secondary drop down with those fields. There are highlighting indicating the entries inside the directory. When a room is loaded, it pulls the contents of that room and displays it in a list. Sub-directories are brown, zip files are green, other files are blue. The user can go into sub-directories and download files. Note that zip files are green because that is how we want these code backups to be stored and make things easy to reupload to a proc. ALSO note that we do not have any Q-SYS code in this database at the moment. However with time we hope to fix this drawback. The original purpose of CamCode was to generate Q-SYS files, however that was deemed not feasable for the time we had. So in the code database 'cc-altmode.js' is what CamCode actually is and acts as a database for CamCode. Note that it requires "CFM_Code" in the back-end.
 
+# Admin Tools
+Admin Tools in Bronson are a little odd, I touched on the alternate 'index.html' file being served in the beginning of the Front-end section but I feel it is necessary to go into more detail regarding how it works and the tools featured, including the terminal which is deeply intertwined with the back-end. For this reason, admin tools are given there own section here. 
 
+The main difference with the admin mode is the inclusion of the terminal in the footer of the page and a new tab at the top labeled "Admin Tools." This new tab brings out a page with (as of writing this) two tools with tabs similar to the main Bronson header. When a user connects to Bronson, we cross check the user field in the cookie with our user table in the database to find what permissions they should have and distribute the appropriate index file.
+- 7, Full Administrative Privilege
+- 6, Student Lead Tech
+- 0, Read Only
+
+The idea being that the student lead tech being able to edit schedules but not edit the message board.
+
+<div align=center>
+<img width="598" height="535" alt="image" src="https://github.com/user-attachments/assets/92d9d952-b31e-43f2-a327-daa033e84faa" />
+</div>
+
+In addition to being served 'index_admin.html,' admin users also receive an extra JavaScript file called "admin_tools.js" which contains the functions relating to administrative tools. The reason we do this is because we do not want normal users to have access to functions that can alter our database. There are some quirks to the admin mode such as the need for a sleep function to allow for JQuery to pull the content required by the normal index file. 
+Setting the message editor is very simple as we are just replacing the dashboard message stored in the database with what is written in the admin tool page. 
+
+The schedule editor is a bit more complex as we are parsing the tech JSON and converting it into blocks for each 30 minute time stamp. I will admit that the way I am storing the schedule is a little goofy. For example, a tech object look's something like this
+```JSON
+"Tech One": {
+        "Name": "Tech One",
+        "Assignment": "Zone 1",
+        "Schedule": {
+            "Monday": "8:00AM - 3:30PM",
+            "Tuesday": "8:00AM - 3:30PM",
+            "Wednesday": "8:00AM - 3:30PM",
+            "Thursday": "8:00AM - 3:30PM",
+            "Friday": "8:00AM - 3:30PM"
+        }
+    }
+```
+
+Which we take and create an HTML Element that looks like this:
+
+<div align=center>
+<img width="1000" height="140" alt="image" src="https://github.com/user-attachments/assets/65e142ba-837b-4938-9aa7-d891126dc408" />
+</div>
+
+When iterating through the tech schedule we toss each object into the function 'makeTechEditTable(techObj)' and that adds the html to the page with all the buttons and onclick listeners that you see in the image above. When a button to save is clicked it rebuilds the JSON from the current tables on the page and sends it to the back end and replaces it in the database. On this tool there is an alternative mode for remove technicians from the schedule object.
 
