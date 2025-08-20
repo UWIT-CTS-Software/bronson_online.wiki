@@ -1,6 +1,18 @@
 Bronson is a web application designed to be hosted in a UNIX environment. We use rust on the back-end and then vanilla JavaScript and HTML/CSS on the front-end. This page is intended to explain the general structure of the entire web application. As of writing this, things are still moving around a bit, we are reworking the back end as well to implement a database to manage our outgoing API calls and such.
 
-# Back-end
+# Bronson's Runtime Environment
+
+Bronson requires some specific network configuration and placement. Along with a handful of dependencies. While developing Bronson we have primarily been using Linux machines, however the final release build is built inside of a container. Bronson makes use of an instance of postgres that needs to be properly configured. More information on this on the installation Wiki Page and the database section below. Our initial Containerfile builds an image of bronson_online after pulling the source code from GitHub. There is another repository within the organization called CFM_Code which is pulled in here as well. CFM_Code is the code/system configuration database for all our Crestron Systems on campus (including Legacy Systems). 
+
+After pulling, we build a new image and make a container for Bronson, we also pull an image for the PostgreSQL container and run both of these within a pod. This pod requires the configuration of a local '.env' file when building the Container, that is explained further in the installation guide page. If Bronson is ran without a postgreSQL instance or it is incorrectly configured, Bronson will panic and exit immediately.
+
+To be able to ping devices via the JackNet tool, bronson needs to be mounted on a (virtual) machine with access to the campus AV VLAN, if this does not happen the application will still run but JackNet will never return any information about the network state of devices. In addition, the ping functionality in Bronson utilizes Linux libraries to execute the ping.
+
+Bronson runs on 'localhost' within a VM, requiring some extra configuration to wrap the application on the application layer to route requests to the VM to the application itself. This is how the data center is implementing user control and UW's SSO sign-in page for the application.
+
+# Back-end (Rust)
+
+The back-end of Bronson is written in Rust and utilizes Diesel to facilitate communication with an instance of PostgreSQL. We have a handful of files here such as '/src/bin/main.rs,'  '/src/lib.rs,' and '/src/models.rs.' models.rs and lib.rs define many of our structs and their helper functions and their behavior are explained further below in the 'Database' Section. The back-end mounts the application on port 7878 on start-up and intializes a thread-pool to listen to incoming requests. It takes requests from the front-end and depending on the task will reach out to external API's or fetch/update entries within the database.
 
 ## Database
 With the most recent updates, we have introduced the use of a PostgreSQL database managed managed with diesel tools. This introduction gives us secure persistent storage. This database replaces our hash-map from previous versions and introduces a different structure to what we have been using previously.
@@ -36,25 +48,87 @@ We have a handful of JSON and CSV files that the back-end will parse and use to 
 - KEYS: "/data/keys.json" (UNTRACKED, this contains API keys for various tools)
 - TSCH_JSON: "/data/techSchedule.json" (UNUSED, this contains all the tech schedules, this is also something that will change with time. We currently just have a string in a massive one-liner for some reason, this needs changed.)
 
-There are some downfalls with these JSON/CSV files, for instance, our rooms change. Because these files were built manually (or semi-manually with a python script) we need to update the corresponding CSV with changes. We are working on ways to update these files and their contents in a more painless manner.
+These files are our internal data points and there are some downfalls with these JSON/CSV files, for instance, our rooms change. Because these files were built manually (or semi-manually with a python script) we need to update the corresponding CSV with changes. We are working on ways to update these files and their contents in a more painless manner.
+
+#### Data Table in the Database
+Within the PostgreSQL database we have a table called data which is where we store random things that did not fit quite as well as a formal entry in the database. Here we have the tech schedules as a stringified JSON and the dashboard message. These have a key value string and a contents field associated with the key, for the schedules it is "schedule" and for the dashboard it is "dashboard."
 
 ### External Data Points
 
-We are pulling data from a handful of places such as the Talem3 LSM API and sending ICMP ping requests. The LSM API is utilized in Checkerboard and the Leader board. These calls required the creation of API endpoints for our instance. We made three for the leader board (7 Days, 30 Days, and 90 Days) when the front end calls for leader board, it grabs all three of these endpoints and packs it into a JSON and sent along. Checkerboard is a bit more involved as we are now updating fields inside the database. Checkerboard takes the LSM name for a given building and returns an array of JSON that is parsed into the database and sent to the front end. While the back-end parses this information it also updates that buildings total room count and it's checked room count (This is pulled when a user loads the dashboard).
+We are pulling data from a handful of places such as the Talem3 LSM API and sending ICMP ping requests. The LSM API is utilized in Checkerboard and the Leader board. These calls required the creation of API endpoints for our instance. We made three for the leader board (7 Days, 30 Days, and 90 Days) when the front end calls for leader board, it grabs all three of these endpoints and packs it into a JSON and sent along. Checkerboard is a bit more involved as we are now updating fields inside the database. Checkerboard takes the LSM name for a given building and returns an array of JSON that is parsed into the database and sent to the front end. While the back-end parses this information it also updates that buildings total room count and it's checked room count (This is pulled when a user loads the dashboard). Given you are someone working here at UWIT-CTS, you should have access to LSM. Depending on your permissions you can go to the 'data' menu where we create API endpoints that queries our LSM database. We currently have three LSM Endpoints as follows:
+- Checkerboard (RoomCheck), takes a building name as a parameter, returns all the room checks in a given building in the last thirty days.
+- Leaderboard, takes one of three parameters, 7 days, 30 days, 90 days, and returns a list of users and how many room checks they have completed in the given duration, displayed in the dashboard.
+- Spares, returns a list of objects for each Spare PC we manage, where they are and who last updated it and when, displayed on the dashboard. 
 
 ## Threading
 
-On the back-end we have a thread-pool that listens for users and serves them HTML/JavaScript, these threads also make calls to external API's and carryout the act of pinging. At the moment we have six threads and when the server is started it mounts to a given IP address. Where we have a stream listener for HTTP requests.
+On the back-end we have a thread-pool that listens for users and serves them HTML/JavaScript, these threads also make calls to external API's and carryout the act of pinging. At the moment we have six threads and when the server is started it mounts to a given IP address. Where we have a stream listener for HTTP requests. When we receive a request, we assign it to one of the available threads and it is freed once we complete the response and send it. We structure most responses to be specific to a building, for example, when we run checkerboard by zone, the front end is not actually sending one request for a given zone selection but is looking at the buildings in a given zone and asking for one at a time. This allows for multiple threads to work on each building concurrently.
 
-## Requests
-The back-end receives requests with a field that indicates a file or a function that packed and sent to the front end. These generally look like sending updated versions of the hash-map as described above. We pull the building object out of the hash-map and update the necessary fields with the results from an API call / ping. We pack this into a JSON struct and send it on. However camcode operates a little differently as it is just a code database for files.
+## Response/Requests
 
-# Front-end
+Within 'lib.rs' we define a couple of structs to handle network requests and responses to the front-end and back respectfully. The Response struct holds the HTTP status, the packet headers, the body and a boolean if bytes. This struct has some functions to set these fields and to send them out with the function 'send_contents(contents).' The Request struct has a start line string, and then a map for the headers and a body which is a string of bytes. This is used when parsing requests from the front end. The start line value indicates what the user is trying to do. We have a massive match case statement in main.rs to handle all of our endpoints.
 
-The java-script side of things is simple in comparison, we have a CSS file and a handful of HTML and JS files that get passed to the client when they connect. After logging in they are redirected to the dashboard defined in 'index.html' that has general information and a leaderboard. We have two main components of the front-end the top banner that holds the bronson icon/menu and the tabs for each tool. Clicking a tool will trigger it's respective 'setTool()' function and change the other component, the program guts. This is where the user makes their request and where it's response is parsed and output in a readable fashion.
+Our communication to external API endpoints is done via the Cargo Crate, "reqwest," and use included functions in conjunction with our stored API keys to build headers to authorize our request and we parse the return into a request to the front-end. In some cases such as as Checkerboard, we also update our database with information. 
+
+# Front-end (Java-Script/HTML/CSS)
+
+The Java-Script side of things is a bit more simple in comparison, as there is less abstraction. We have a CSS file and a handful of HTML and JS files that get passed to the client when they connect. The front-end utilizes a DOM management approach meaning that Bronson is effectively one page that has functions that change it's given state around to various tools. The web interface utilizes localStorage and sessionStorage inside the browser, when a user connects to the dashboard we initialize a couple of things here, more info below. We also have an alternative 'index.html' called 'index_admin.html' that utilizes JQuery to grab the contents of 'index.html' but include higher level tools on top of it. 
+
+## Local/Session Storage (bronson-manager.js)
+
+A massive element of the front-end is initializing data within local and session storage on the end-user machine. We use these entries to store and cache response based on the state of the user machine and where they are on the website. It is also critical in creating requests that are sent to the front end. When a user connects to the site and hits the dashboard we request a substantial amount of information about campus into the browser. The entries used are as follows:
+#### Local Storage
+- campData
+- leaderboard
+- spares
+- zoneData
+#### Session Storage
+- cbBody (UNUSED)
+- cbHideBool
+- CheckerBoard_html
+- CheckerBoard_stash
+- db_checker
+- JackNet_html
+- JackNet_stash
+- jnBody (UNUSED)
+
+The idea is that things in local storage are there because they benefit from persistent storage on the user's machine while session storage items have a short life span and can be lost without losing functional behavior.
+The items in local storage are used to build requests to the back-end and load items on the dashboard. "CampData" is used to populate options across the tools. The drop down in JackNet uses this object to populate buildings and Checkerboard uses this to create the topper table of contents. It also uses the "zoneData" object to know what buildings are in a given zone and iterates through that to build requests for the back-end. The big reason we like this is because it keeps the possible options up to date with what the back-end can handle. If for some reason a building is removed, it will propigate through to the front end because of it being updated. Items like the leaderboard and the zone overview on the dashboard rely on being updated frequently and we pull the most recent updates for those objects every time the user hits the dashboard. The items in session storage deal with preserving tool pages while jumping around and stashing responses from the back-end when the page it was called for is no longer active. This is indicated by the tab label pulsing. 
+
+<div align=center>
+<img width="664" height="817" alt="image" src="https://github.com/user-attachments/assets/553b528c-e17d-4bac-8a9b-494ba9136064" />
+</div>
+
+All of these behaviors are defined in 'bronson-manager.js,' think of this file as a global controller for the behind the scenes when managing local storage objects and working with them. Functions in both 'Checkerboard.js' and 'JackNet.js' utilize functions defined here. 
+
+<div align=center>
+<img width="750" height="325" alt="image" src="https://github.com/user-attachments/assets/994500f2-f9f1-4d98-b375-7c9c3239cd6d" />
+
+</div>
+
+In addition, bronson-manager.js contains alot of functions used in building the dashboard when it is loaded. These are functions that build the HTML elements for the schedule and the overview and the leaderboard. We set the default dashboard values in this file as well.
+
+## CheckerBoard
+<div align=center>
+<img width="666" height="424" alt="image" src="https://github.com/user-attachments/assets/6db1a1ad-5ed4-48d6-9fff-e7749775fcc5" />
+</div>
+
+Similar to JackNet, Checkerboard has tiles (or rather sections) for each building. When a user selects a zone and clicks 'run,' we get a iterate through zoneData from local storage and for each building found we send a request to the back-end for it to be sent to the Talem3 LSM API. We also construct a topper in the output field set. This displays the zones selected and each building in the zone. When the response is received we update the topper sub-entry for that given building. This update replaces the 'loading' text with a percentage bar and how many rooms were checked. 
+
+<div align=center>
+<img width="700" height="200" alt="image" src="https://github.com/user-attachments/assets/47a405b5-917c-4eb7-8312-7cfef32f77a1" />
+</div>
+
+In addition, below the topper there is an output list where responses are appended to with more detail about the room's and if they need checked and their current availability. Back to the topper, on each building tile, there is a click listener that takes the user to that building's section in the detailed output below. This is also why a jump to top is included in each building header. In the options bar, there is a toggle for showing checked rooms to make it easier for a tech to find a list of things to do. This toggle's state is also stored in SessionStorage as 'cbHideBool.'
+
+<div align=center>
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/c808760b-09b3-435b-bbb0-54445e2ca095" />
+</div>
 
 ## JackNet
-![image](https://github.com/user-attachments/assets/288a3f9e-7b67-4545-afd5-7b9cf2ee30fe)
+<div align=center>
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/2915a336-6b97-46d5-9ebc-ec054912275a" />
+</div>
 
 The user has the ability to select devices that we have in every classroom and for a specific building or all buildings. Along with the ability to export the resulting response as a csv. When 'All Buildings' is selected, we create a list of building abbreviations from the cached hash-map, this ensures that we will not be asking for something that does not exist on the back-end. We iterate through buildings and wait for each one before sending the next. When we receive a response, it's contents are printed to the console, the console / text-area formatting is meant to replicate the csv export. There are visualizer tiles that are appended to the div. These tiles are collapsible and are presented in two columns and revert to single column if the window gets smaller. This tile has a horizontal scrollbar and presents a building response in the form of a grid. 
 
@@ -62,22 +136,10 @@ The user has the ability to select devices that we have in every classroom and f
 
 Making an easy to read visualization of a room and it's contents and whether or not it can be found on the network. However, just because we don't see it on the network, does not necessarily mean it is not functioning correctly. This is the downfall of JackNet and we need to utilize SNMP on room cores/processors to build reliable diagnostic information.
 
-## CheckerBoard
-![image](https://github.com/user-attachments/assets/6649eecd-662c-46a4-b826-593a1407025b)
-
-Similar to JackNet, Checkerboard has tiles for each building, however it is presented in a sort of list. When a user selects a zone and hits run, we get a list of building abbreviations for each building in that given zone and send it to the back-end for it to interface with the Talem3 LSM API. We also construct a topper in the output fieldset. This displays the zones selected and each building in the zone. This is where we get the room-check data of the last time it was pinged. We iterate through a zone building by building. When a building is received we make an addition in the output for it. We also update the topper field for that given building. The update removes the 'loading' text and replaces it with a count of the rooms checked and a percentage bar. When a building comes back we also update some data structs in the session storage for the user. We add the rooms checked and number of rooms to a given zone. This data is then used whenever a user returns to the dashboard and it displays all the zones it has information on. (IE: when a user only runs zone1, only zone1 will appear on the dashboard.). On the topper, a user may notice that the cursor changes when hovering over a building. This is because there is a redirect that sends the user to that corresponding building in the page. This is also why a jump to top is included in each building header. Allowing for technicians to quickly jump around the page and find open rooms.
-
-![image](https://github.com/user-attachments/assets/1fcc26f9-ed6d-4dc7-b2e0-6fffc2f60c2f)
-
 ## CamCode
 ![image](https://github.com/user-attachments/assets/92dd22f3-5b35-4804-8ed2-59317c267282)
 
 This is probably the simplest tool in the suite as it effectively is a locked down file browser where the user is only allowed to download files from it. The back-end just navigates through the directory and returns lists of directories that get formulated into the drop down that the user sees. When a building is selected, it sends a call to the back end to get the directories within that building and then loads the secondary drop down with those fields. There are highlighting indicating the entries inside the directory. When a room is loaded, it pulls the contents of that room and displays it in a list. Sub-directories are brown, zip files are green, other files are blue. The user can go into sub-directories and download files. Note that zip files are green because that is how we want these code backups to be stored and make things easy to reupload to a proc. ALSO note that we do not have any Q-SYS code in this database at the moment. However with time we hope to fix this drawback. The original purpose of CamCode was to generate Q-SYS files, however that was deemed not feasable for the time we had. So in the code database 'cc-altmode.js' is what CamCode actually is and acts as a database for CamCode. Note that it requires "CFM_Code" in the back-end.
-
-### Data Caching/Stashing
-![image](https://github.com/user-attachments/assets/125a1c3b-8ce3-46e4-9619-4a81c43fc575)
-
-When a user hits the dashboard a handful of things happen. They are served a copy of the current hash-map and that is used across the suite to generate a list of building names for the dropdown in JackNet and to construct the topper in checkerboard. This data manipulation is defined in the file 'bronson-manager.js'. But that is not it's only function as it also handles persistent tool tabs and handling results when a user moves to another tool before the request they just sent comes back. When a user leaves a tool, it's HTML is cached directly into the session storage. When they return, the program looks to see if this cache exists and loads it directly. Furthermore, if the user was in the middle of a request when they clicked off. The following responses will be 'stashed' into an array of responses. When a cached HTML is loaded, the program also checks that tools' respective stash. If it finds something, it throws all the stashed responses into the function that displays such responses. In addition when a stash is made, the tab containing that tool gets an asterix in the tab name to tell the user that something is waiting for them.
 
 
 
