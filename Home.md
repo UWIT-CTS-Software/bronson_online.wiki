@@ -27,8 +27,6 @@ The Bronson site header is a hamburger button that brings out a bunch of helpful
 
 Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, JackNet, and CamCode. Descriptions about these tools and how they are intended to be used are below.
 
-<br>
-
 # Dashboard
 
 <img align=right width="650" height="250" alt="image" src="https://github.com/user-attachments/assets/4ba667fe-9d3a-4b51-a52b-fc978bf62962" />
@@ -45,7 +43,9 @@ For everyone's convenience, we also display the schedule for the given day of th
 
 ## Checkerboard
 
-This application pulls the room schedule for every classroom in a given zone. We interface with the 25Live API to retrieve the classroom schedules as well as the LSM API to pull in the most recent room check time. This provides a simple and fast way to direct students and improve our proactive room maintenance. It has a top section containing the zone(s) called and the buildings within a given zone. There is a percentage checked displayed here. This also allows the user to quickly jump to a list of rooms in that building within the zone (And back to the top of the page). 
+<img align=left width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/ea593205-fe13-4530-b627-b8d4bb10f881" />
+
+Checkerboard takes in a selection of zones and builds a report that technicians can use to plan a route for their shift of preventative maintenance. When the tool is ran, we populate the output section with a topper, or rather a table of contents for the report. Each zone has it's own section in this report and you are provided with tiles for each building in a given zone. When reqest loads it updates the entry in the table of contents, now displaying a progress bar and the number of rooms checked. In addition a more detailed building report is appended to the output section, you can quickly navigate to a specific building by clicking the building in the table of contents. We also have included a toggle to filter out rooms that have been checked to trim the output to what needs done. When this is ran, it also updates the dashboard widget relating to zone overviews.
 
 ## JackNet
 
