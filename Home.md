@@ -31,24 +31,15 @@ Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, J
 
 # Dashboard
 
-<img align=left width="250" height="200" alt="image" src="https://github.com/user-attachments/assets/e5110db2-013b-495a-97f6-d389942ca60c" />
-<img align=right width="250" height="200" alt="image" src="https://github.com/user-attachments/assets/4f8db822-7e17-4d0f-82e6-da6da7735c31" />
+<img align=right width="650" height="250" alt="image" src="https://github.com/user-attachments/assets/4ba667fe-9d3a-4b51-a52b-fc978bf62962" />
+
+<img align=left width="200" height="350" alt="image" src="https://github.com/user-attachments/assets/b98565b8-e3fa-4d9f-9cb7-57d8ec1a49a1" />
 
 To start, we have a couple Room-Check widgets. One is an overview of campus given a brief breakdown of zones and how many rooms have been checked in the last 30 days. On the right we have the leader-board of technicians that are doing room checks. 
 
 We also have a message board for administrative users to put in messages regarding things going on around campus that we should keep in mind while running around.
 
-<div align=center>
-<img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/b2836692-64f7-48d0-8c36-04e85057d36c" />
-</div>
-
-<div align=center>
-<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/bb105807-d989-4354-af5a-76a31737119a" />
-</div>
-
-<img align=left width="200" height="350" alt="image" src="https://github.com/user-attachments/assets/b98565b8-e3fa-4d9f-9cb7-57d8ec1a49a1" />
-
-The dashboard features a couple data points for our technicians, we are keeping a count on the number of rooms checked in a given zone along with a leader-board for room checks. and a text area box for displaying messages set by administrative users. For everyone's convenience, we also display the schedule for the given day of the week. Below that we have a list of our spare machines that are used when swapping a PC for imaging. Most of this information is pulled from the Talem3 API.
+For everyone's convenience, we also display the schedule for the given day of the week. Below that we have a list of our spare machines that are used when swapping a PC for imaging. Most of this information is pulled from the Talem3 API.
 
 # Tools
 
