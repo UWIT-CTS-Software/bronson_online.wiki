@@ -55,7 +55,7 @@ _Note:_ This tool has significant overhauls waiting for it. Once we have an inst
 
 # CamCode
 
-<img align=right width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/fd507620-97f6-416c-b27c-d1c5b6c467f4" />
+<img align=center width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/fd507620-97f6-416c-b27c-d1c5b6c467f4" />
 
 This application is a code database of all the programs running on our Crestron systems. This database was built out in the Spring of 2024 by Jack Nyman. We have a cascading drop-down that is updated everytime the building drop down is updated. Providing room numbers to chose from and explore. The files are color coded. Brown indicates a directory, Blue indicates a general file. Green indicates an archived zip, which is the prefered format for these systems and contain all the needed programs for a given system and works the best with our Crestron Toolbox software.
 
