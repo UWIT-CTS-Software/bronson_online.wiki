@@ -3,10 +3,8 @@ Welcome to the bronson_online wiki!
 This project was started during the summer of 2024 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool of their own design.
 
 <div align=center>
-<img width="1200" height="80" alt="image" src="https://github.com/user-attachments/assets/b33dc0e7-26ba-46ca-ab16-7184da96cf3e" />
+<img width="1000" height="80" alt="image" src="https://github.com/user-attachments/assets/b33dc0e7-26ba-46ca-ab16-7184da96cf3e" />
 </div>
-
-### Navigation
 
 The Bronson site header is a hamburger button that brings out a bunch of helpful buttons for links for various online tools we utilize on campus. 
 
@@ -25,7 +23,7 @@ The Bronson site header is a hamburger button that brings out a bunch of helpful
 - LSM, This is our room database, all our updates and room-check assessments are done here.
 - TeamDynamix, This is our ticketing system, (Integration w/ TeamDynamix API is something that still needs done)
 - 25Live, This is are campus scheduling system, LSM interfaces with this also.
-- Campus Map, A link to the ArcGis website for the University of Wyoming, a comprehensive map of campus.
+- Campus Map, A link to the ArcGis website for the University of Wyoming.
 
 Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, JackNet, and CamCode. Descriptions about these tools and how they are intended to be used are below.
 
@@ -33,9 +31,22 @@ Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, J
 
 # Dashboard
 
+<img align=left width="250" height="200" alt="image" src="https://github.com/user-attachments/assets/e5110db2-013b-495a-97f6-d389942ca60c" />
+<img align=right width="250" height="200" alt="image" src="https://github.com/user-attachments/assets/4f8db822-7e17-4d0f-82e6-da6da7735c31" />
+
+To start, we have a couple Room-Check widgets. One is an overview of campus given a brief breakdown of zones and how many rooms have been checked in the last 30 days. On the right we have the leader-board of technicians that are doing room checks. 
+
+We also have a message board for administrative users to put in messages regarding things going on around campus that we should keep in mind while running around.
+
 <div align=center>
-<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/a525371c-1542-433c-bae5-31882fbbcd73" />
+<img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/b2836692-64f7-48d0-8c36-04e85057d36c" />
 </div>
+
+<div align=center>
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/bb105807-d989-4354-af5a-76a31737119a" />
+</div>
+
+<img align=left width="200" height="350" alt="image" src="https://github.com/user-attachments/assets/b98565b8-e3fa-4d9f-9cb7-57d8ec1a49a1" />
 
 The dashboard features a couple data points for our technicians, we are keeping a count on the number of rooms checked in a given zone along with a leader-board for room checks. and a text area box for displaying messages set by administrative users. For everyone's convenience, we also display the schedule for the given day of the week. Below that we have a list of our spare machines that are used when swapping a PC for imaging. Most of this information is pulled from the Talem3 API.
 
