@@ -3,7 +3,7 @@ Welcome to the bronson_online wiki!
 This project was started during the summer of 2024 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool of their own design.
 
 <div align=center>
-<img width="600" height="60" alt="image" src="https://github.com/user-attachments/assets/b33dc0e7-26ba-46ca-ab16-7184da96cf3e" />
+<img width="800" height="60" alt="image" src="https://github.com/user-attachments/assets/b33dc0e7-26ba-46ca-ab16-7184da96cf3e" />
 </div>
 
 The Bronson site header is a hamburger button that brings out a bunch of helpful buttons for links for various online tools we utilize on campus. 
@@ -29,9 +29,9 @@ Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, J
 
 # Dashboard
 
-<img align=right width="650" height="250" alt="image" src="https://github.com/user-attachments/assets/4ba667fe-9d3a-4b51-a52b-fc978bf62962" />
+<img align=left width="650" height="250" alt="image" src="https://github.com/user-attachments/assets/4ba667fe-9d3a-4b51-a52b-fc978bf62962" />
 
-<img align=left width="200" height="350" alt="image" src="https://github.com/user-attachments/assets/b98565b8-e3fa-4d9f-9cb7-57d8ec1a49a1" />
+<img align=right width="200" height="350" alt="image" src="https://github.com/user-attachments/assets/b98565b8-e3fa-4d9f-9cb7-57d8ec1a49a1" />
 
 To start, we have a couple Room-Check widgets. One is an overview of campus given a brief breakdown of zones and how many rooms have been checked in the last 30 days. On the right we have the leader-board of technicians that are doing room checks. 
 
