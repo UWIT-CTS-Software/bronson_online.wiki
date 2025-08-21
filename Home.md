@@ -47,14 +47,24 @@ Checkerboard takes in a selection of zones and builds a report that technicians 
 
 # JackNet
 
+<img align=left width="600" height="250" alt="image" src="https://github.com/user-attachments/assets/d08e67f3-d4cb-4fa8-bc20-593f7b69ba27" />
+
 This application will take in a list of devices and a building located on campus. We use a static JSON file that is generated using data stored within our inventory database in LSM. This ensures our device counts and what we are looking for. When a call is received from the front end we use a pre-generated dictionary of host names (using the static JSON when the application is started). It then uses an ICMP ping on the AV VLAN to search for all of the requested devices (using our established naming schema). If this schema changes someone will need to adjust the source code. As theses pings return back they are visualized on the web page as a tile that can be minimized or closed.
 
 _Note:_ This tool has significant overhauls waiting for it. Once we have an instance of SolarWinds we will begin working on scrapping ICMP to utilize SNMP to give much more substantial/reliable information about our systems. There are serious flaws with using ICMP the way we are. If a device is misnamed, it will appear offline, same if it is on a local network. It can also lose packets, it is sometimes not good at being fast but that is likely a problem with how we are running that script. But using ICMP here for this problem is the weakest part of this entire web application. SNMP interfaces with the room processor and gives a report on every device connected to it. Include transfer rates, hostsnames, ip-addrs, MAC, and more and we can make a much more fleshed out interface to be a debug tool rather than a monitoring tool. An example would be one of the biamp receivers being online but refusing to pass the signal from the microphone and it could indicate to the user that rebooting that device would be the fix. There is a lot of potential in this and is very much worth all the time it would take to overhaul this tool.
 
 # CamCode
 
-This application is a code database of all the programs running on our crestron systems. This database was built out in the Spring of 2024 by Jack Nyman. We have a cascading dropdown that is updated everytime the building drop down is updated. Providing room numbers to chose from and explore. The files are color coded. Brown indicates a directory, Blue indicates a general file. Green indicates an archived zip, which is the prefered format for these systems and contain all the needed programs for a given system and works the best with our Crestron Toolbox software.
+<img align=right width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/fd507620-97f6-416c-b27c-d1c5b6c467f4" />
+
+
+This application is a code database of all the programs running on our Crestron systems. This database was built out in the Spring of 2024 by Jack Nyman. We have a cascading drop-down that is updated everytime the building drop down is updated. Providing room numbers to chose from and explore. The files are color coded. Brown indicates a directory, Blue indicates a general file. Green indicates an archived zip, which is the prefered format for these systems and contain all the needed programs for a given system and works the best with our Crestron Toolbox software.
 
 # Admin Tools
 
-Within Bronson we have another set of tools for administrative purposes such as updating the technician schedules and the message on the dashboard.
+<img align=left width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/f059f3b3-8281-47b8-a43f-3205d86b82a7" />
+
+Within Bronson we have another set of tools for administrative purposes such as updating the technician schedules and the message on the dashboard. The tech editor allows the user to drag over tiles to put a tech on or off the schedule for that time block (just clicking works too). Then they have to save their changes, Removing a technician prompts a new menu of names where you have to select the techs to remove and hit confirm. The ability to filter techs by name is present and so is the ability to add new techs and to export all of the techs into a csv file. In addition to all of this we also have a terminal for various commands.
+
+
+
