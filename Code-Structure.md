@@ -181,3 +181,52 @@ Which we take and create an HTML Element that looks like this:
 
 When iterating through the tech schedule we toss each object into the function 'makeTechEditTable(techObj)' and that adds the html to the page with all the buttons and onclick listeners that you see in the image above. When a button to save is clicked it rebuilds the JSON from the current tables on the page and sends it to the back end and replaces it in the database. On this tool there is an alternative mode for remove technicians from the schedule object.
 
+# Interesting (Strange) Code to Highlight
+
+This section of the page is reserved for code blocks that are strange but we are keeping. For instance, I used an arc-tangent function to specify how many spaces pad between the name and the number of room checks in the roomcheck leader board. I wanted some way to return the number of spaces for a given window size and manipulate a function with a floor and ceiling (arctan) where it takes the screen width as an input and outputs a comfortable number of spaces using a function of magic numbers. 
+
+```js
+// Leaderboard
+function setLeader(jsonValue) {
+    // button can be '90days','30days', and '7days'
+    let leader = JSON.parse(localStorage.getItem("leaderboard"))[`${jsonValue}`];
+    // get button ID
+    let buttonId = "";
+    switch (jsonValue) {
+        case '90days':
+            buttonId = "SemesterButton";
+            break;
+        case "30days":
+            buttonId = "MonthButton";
+            break;
+        case "7days":
+            buttonId = "WeekButton";
+            break;
+        default:
+            console.warn("Faulty Leaderboard Behavior Detected, Unsupported Time Option");
+            return;
+    }
+
+    let current = document.getElementsByClassName("leader_selected");
+    if (current.length != 0) {
+        current[0].classList.remove("leader_selected");
+    }
+    let newCurrent = document.getElementById(`${buttonId}`);
+    newCurrent.classList.add("leader_selected");
+    // number of characters per row
+    //const COL_LIMIT = 28; // 28 Columns On Mobile, 41 On desktop.
+    //let r = window.innerWidth / window.innerHeight;
+    //let col = Math.round(COL_LIMIT * (COL_LIMIT*r) / 41) - 3;
+    let col = Math.round(4*Math.atan(1/70*window.innerWidth - 23.6) + 32);
+    // print
+    let leaderString = "";
+    for (let i=0; i<leader.length; i++) {
+        let n = col - leader[i].Name.length;
+        let spacer = n > 0 ? " ".repeat(n) : "";
+        leaderString += `${i+1}. ${leader[i].Name}: ${spacer}${leader[i].Count}\n`;
+    }
+    let leaderboard = document.getElementById("leaderboard");
+    leaderboard.innerHTML = leaderString;
+    return;
+}
+```
