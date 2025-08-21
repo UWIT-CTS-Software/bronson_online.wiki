@@ -41,9 +41,9 @@ For everyone's convenience, we also display the schedule for the given day of th
 
 # Checkerboard
 
-<img align=left width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/ea593205-fe13-4530-b627-b8d4bb10f881" />
+<img align=right width="550" height="250" alt="image" src="https://github.com/user-attachments/assets/ea593205-fe13-4530-b627-b8d4bb10f881" />
 
-Checkerboard takes in a selection of zones and builds a report that technicians can use to plan a route for their shift of preventative maintenance. When the tool is ran, we populate the output section with a topper, or rather a table of contents for the report. Each zone has it's own section in this report and you are provided with tiles for each building in a given zone. When reqest loads it updates the entry in the table of contents, now displaying a progress bar and the number of rooms checked. In addition a more detailed building report is appended to the output section, you can quickly navigate to a specific building by clicking the building in the table of contents. We also have included a toggle to filter out rooms that have been checked to trim the output to what needs done. When this is ran, it also updates the dashboard widget relating to zone overviews.
+Checkerboard takes in a selection of zones and builds a report that technicians can use to plan a route for their shift of preventative maintenance. When the tool is ran, we populate the output section with a topper, or rather a table of contents for the report. Each zone has it's own section in this report and you are provided with tiles for each building in a given zone. When request loads it updates the entry in the table of contents, now displaying a progress bar and the number of rooms checked. In addition a more detailed building report is appended to the output section, you can quickly navigate to a specific building by clicking the building in the table of contents. We also have included a toggle to filter out rooms that have been checked to trim the output to what needs done. When this is ran, it also updates the dashboard widget relating to zone overviews.
 
 # JackNet
 
