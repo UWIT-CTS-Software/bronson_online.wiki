@@ -1,9 +1,43 @@
 Welcome to the bronson_online wiki!
 
-This project was started during the summer of 2024 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool of their own design. Another section of this wiki is dedicated to other ideas that we never implemented for whatever reason, to help inspire new students with a intermediate programing knowledge-base. 
+This project was started during the summer of 2024 by Jack Nyman and Alex Bryan. This web application is designed to provide the Classroom Technology Support team at the University of Wyoming. We have three main tools here but we hope that others will come and add more and this wiki is to help provide resources on each of the established tools and how one could implement a new tool of their own design.
 
-# Dashboard (currently in-construction!)
-As of writing this, the dashboard is incomplete/sad/maybe pathetic. However, we here at C.T.S. have a vision. The dashboard will have lot's of different things. The first would be a message announcement set by a privileged user. Followed by a zone break down, there could be some kind of animation when a user clicks a zone to show a drop-down of buildings and it's itemized percentages. If they would like itemized rooms and availability they will go to checkerboard (because that's that tool's job). It would also be nice to see a github push history color block style visualizer of small red and green squares tied to recent requests coming in on jackenet. (Still planing on ripping that out in favor of a SMNP service so be cautious as that structure is liable to change). On the right hand size there will be a column for a leader board of techs and room checks with various sorting options (by zone, etc). 
+<div align=center>
+<img width="1200" height="80" alt="image" src="https://github.com/user-attachments/assets/b33dc0e7-26ba-46ca-ab16-7184da96cf3e" />
+</div>
+
+### Navigation
+
+The Bronson site header is a hamburger button that brings out a bunch of helpful buttons for links for various online tools we utilize on campus. 
+
+<img align=left width="160" height="350" alt="image" src="https://github.com/user-attachments/assets/f3e1f741-8488-480f-90d1-7f96dde62331" />
+
+**The top section is the "Menu" where we have more Bronson related buttons.**
+
+- Back, Hides the Menu
+- FAQ, Redirects Here! We do not have a formal FAQ just yet.
+- Report Bug, Opens a pop-up form to place a bug ticket straight to our GitHub issues page.
+- Sign-out, logs the user out of their current session.
+
+**Then we have a section for redirects to tools outside of Bronson,**
+
+- TimeClock, This is the website we clock in with.
+- LSM, This is our room database, all our updates and room-check assessments are done here.
+- TeamDynamix, This is our ticketing system, (Integration w/ TeamDynamix API is something that still needs done)
+- 25Live, This is are campus scheduling system, LSM interfaces with this also.
+- Campus Map, A link to the ArcGis website for the University of Wyoming, a comprehensive map of campus.
+
+Then we have the tab's for various tools for Bronson, Dashboard, Checkerboard, JackNet, and CamCode. Descriptions about these tools and how they are intended to be used are below.
+
+<br>
+
+# Dashboard
+
+<div align=center>
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/a525371c-1542-433c-bae5-31882fbbcd73" />
+</div>
+
+The dashboard features a couple data points for our technicians, we are keeping a count on the number of rooms checked in a given zone along with a leader-board for room checks. and a text area box for displaying messages set by administrative users. For everyone's convenience, we also display the schedule for the given day of the week. Below that we have a list of our spare machines that are used when swapping a PC for imaging. Most of this information is pulled from the Talem3 API.
 
 # Tools
 
