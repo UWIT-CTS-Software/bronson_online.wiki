@@ -141,6 +141,73 @@ Making an easy to read visualization of a room and it's contents and whether or 
 
 This is probably the simplest tool in the suite as it effectively is a locked down file browser where the user is only allowed to download files from it. The back-end just navigates through the directory and returns lists of directories that get formulated into the drop down that the user sees. When a building is selected, it sends a call to the back end to get the directories within that building and then loads the secondary drop down with those fields. There are highlighting indicating the entries inside the directory. When a room is loaded, it pulls the contents of that room and displays it in a list. Sub-directories are brown, zip files are green, other files are blue. The user can go into sub-directories and download files. Note that zip files are green because that is how we want these code backups to be stored and make things easy to reupload to a proc. ALSO note that we do not have any Q-SYS code in this database at the moment. However with time we hope to fix this drawback. The original purpose of CamCode was to generate Q-SYS files, however that was deemed not feasable for the time we had. So in the code database 'cc-altmode.js' is what CamCode actually is and acts as a database for CamCode. Note that it requires "CFM_Code" in the back-end.
 
+## CSS
+
+I cannot sugarcoat it, CSS here is a mess. At least to me it is, but I wrote it so it's my fault. Anywho, we have ALOT of classes and animiations in play with Bronson. I made a custom asset for the tab's and we reuse the tab mechanism quite frequently around the site. While this work resulted in a rather nice looking set of pages, we now have a very large CSS file of a lot of random stuff. CSS likes to follow a bit of a hierarchy where objects inherit properties from it's parent, doing this keeps things simple and when things change you can attach a specific ID to an element and override the parent properties. Unfortunately, we underutilized the inheritance of objects and most objects were given a class that was then defined in the CSS. resulting in a very large file. We are making optimizations here and there to improve readability but that is why we have comments and sections of files. 
+
+### Layouts
+
+Bronson as a holistic item seems like a perfect mobile app, a tech is on the go doing roomchecks, walks into a building and wants to know where they can go or check what spares are in the office while walking back into the office. Or using the hamburger menu to access TimeClock to clock-in. It would be great to use it on a phone! So. I painfully tried my best to make it look good on the phone. To do this I was using the emulated phone view within browsers while developing this and added conditional statements within the CSS to switch the layout of the page depending if the user was on mobile or desktop. For instance here is an example of how the dashboard changes and the CSS that does it.
+
+```css
+@media (max-width: 1250px) {
+    .db_leader {
+        grid-column: 8/11;
+    }
+    .db_schedule {
+        grid-column: 1/-1;
+    }
+    .db_checker {
+        grid-column: 1/4;
+    }
+    .db_spares {
+        grid-column: 1/4;
+    }
+    .db_checker progress {
+        width: 92%;
+    }
+    .db_checker p {
+        font-size: 15pt;
+        margin: 0px 0pc 0px 0px
+    }
+}
+```
+
+When the browser window size is less than 1250px, we reshuffle the grid-layout to remove the sides of the page and fill the whole thing. This is how we can have a different layout on desktop vs mobile. I recommend doing this like this because I tried to write CSS that worked for both desktop and mobile view, it is a hard balance where changing one thing for mobile view breaks it for the desktop view and so on. Editing CSS is not an easy job and it is hard to walk away until it looks like how you want it to. It is also hard to stop when something looks broken. It is very easy to spend alot of time spinning wheels, that's what I am trying to say. So please save some time and make conditional statements like the one above to avoid losing too much time.
+
+### Animations
+There are a nice set of animations utilized across the board. We have one for clicking a tab and moving pages, moving the hamburger out from the side, a pulsing tab label, and some hover over animations. These are achieved by adding classes to an element's classList or taking them away. These classes require a 'transition' property to be given (in ms) and whatever the new classes sizing/position/color/etc is, it will fade into the new properties. The example I have selected to showcase this is the tab animations:
+
+```css
+.toolTab:hover {
+    text-decoration: none;
+    transition-duration: 0.1s;
+    transform: matrix(1,0,0,1.1,0,-1.5);
+    background: transparent;
+    filter: hue-rotate(10deg);
+}
+
+.toolTab:active {
+    background: transparent;
+    transform: matrix(1,0,0,.7,0,4);
+    transition-duration:.1s;
+    filter: hue-rotate(35deg);
+    padding-top:0px;
+    box-shadow: none;
+    /* border: none; */
+}
+
+.toolTab:active span {
+    transform: matrix(1,0,0,1.5,0,-30);
+    top: 4px;
+    bottom: -3px;
+    left: 14px;
+    padding: 0px 0px 0px 0px;
+    transition-duration: .1s;
+    border: none;
+}
+```
+
 # Admin Tools
 Admin Tools in Bronson are a little odd, I touched on the alternate 'index.html' file being served in the beginning of the Front-end section but I feel it is necessary to go into more detail regarding how it works and the tools featured, including the terminal which is deeply intertwined with the back-end. For this reason, admin tools are given there own section here. 
 
@@ -230,3 +297,6 @@ function setLeader(jsonValue) {
     return;
 }
 ```
+
+Another one, which is no longer in the code database would be the old trapezoidal tabs that clicked down when selected similar to the tabs we have now but more rough around the edges. Where this was achieved by setting all but the bottom border of a button to transparent and while it was switch states the width of the bottom border would change. This border was just very very large, the left and right 'flaps' of the trapezoid were determined by the width of the left and right transparent border. It did not look great and had problems but it was an interesting hacky tab solution that I look back fondly on.
+
