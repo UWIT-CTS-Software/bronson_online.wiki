@@ -298,5 +298,3 @@ function setLeader(jsonValue) {
 }
 ```
 
-Another one, which is no longer in the code database would be the old trapezoidal tabs that clicked down when selected similar to the tabs we have now but more rough around the edges. Where this was achieved by setting all but the bottom border of a button to transparent and while it was switch states the width of the bottom border would change. This border was just very very large, the left and right 'flaps' of the trapezoid were determined by the width of the left and right transparent border. It did not look great and had problems but it was an interesting hacky tab solution that I look back fondly on.
-
