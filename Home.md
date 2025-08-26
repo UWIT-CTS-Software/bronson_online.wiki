@@ -67,5 +67,11 @@ This application is a code database of all the programs running on our Crestron 
 
 Within Bronson we have another set of tools for administrative purposes such as updating the technician schedules and the message on the dashboard. The tech editor allows the user to drag over tiles to put a tech on or off the schedule for that time block (just clicking works too). Then they have to save their changes, Removing a technician prompts a new menu of names where you have to select the techs to remove and hit confirm. The ability to filter techs by name is present and so is the ability to add new techs and to export all of the techs into a csv file. In addition to all of this we also have a terminal for various commands.
 
+<img align=left width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/fb62198e-2fca-42e7-9e7a-05de887b7f75" />
+
+We also included a tool to look at the inventory in LSM and compare it to the data we are using in Bronson, this is to point out changes in either of the databases and inconsistencies. This uses data from JackNet in the database as well, the JackNet data is used to suggest which database needs updated. This is not an infallible analysis and it is recommended to physically check the rooms it marks and see which source is up to date. 
+
+
+
 
 
