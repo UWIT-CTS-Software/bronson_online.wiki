@@ -2,6 +2,11 @@ This page is dedicated to ideas we had for expanding set of tools Bronson starte
 
 Quick note about formatting, because there is limited real estate in the header. We would like to keep it's size where it is. As soon as the 'Bronson' logo starts getting it's height extended by additions, something is wrong. You may notice that there is a bit of a gap between the header message and the tabs, this is because I want to reserve that space for additional tools. They can stack (z-index on new tab_rows), this will allow for much more tools without making it look ugly or squished.
 
+# Shipping and Receiving, Inventory Page
+
+This would be a new page in the admin tools, Chris mentioned a desire for a shipping and receiving page to know whats coming in and what has already shown up to allow for some quick sorting and keeping track of moving pieces. LSM handles some of this data already and implementing this would involve creating more API endpoints. 
+We need some more information on how exactly this should look and work.
+
 # Broadcast Help Requests
 
 If a tech is struggling on an active ticket that is time sensitive and needs assistance, they could be able to send out a 'mini' ticket that is placed on the dashboard. This can be used by full timers as well for something where they just need extra hands. A list of these can be displayed on the dashboard and allow users to 'check-in' to it as a 'I am heading to this location.' These requests would be emptied at the end of the day (thus the mini ticket). Admins would have the ability to delete requests in this field, (in the event of abuse). This would require persistent dashboard updates.
