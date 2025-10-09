@@ -216,6 +216,8 @@ The main difference with the admin mode is the inclusion of the terminal in the 
 - 6, Student Lead Tech
 - 0, Read Only
 
+There are currently five tabs within the 'Admin Tools.' There is a message editor, allowing Admins to update the dashboard message. A schedule Editor to manage technicians and their schedules. Database Editor, managing the internal database of rooms and inventories, along with an upload page for room schedules from CSV Report Exports from 25Live. Alias Editor, where we define and remedy naming incontinuities between LSM and 25Live and Bronson, along with the ability to give alternative naming schema with devices in JackNet. Finally, a diagnostics tool to look at inconsistencies between Bronson and LSM and what could be done to remedy them (or finding Alias targets).
+
 The idea being that the student lead tech being able to edit schedules but not edit the message board.
 
 <div align=center>
@@ -247,6 +249,8 @@ Which we take and create an HTML Element that looks like this:
 </div>
 
 When iterating through the tech schedule we toss each object into the function 'makeTechEditTable(techObj)' and that adds the html to the page with all the buttons and onclick listeners that you see in the image above. When a button to save is clicked it rebuilds the JSON from the current tables on the page and sends it to the back end and replaces it in the database. On this tool there is an alternative mode for remove technicians from the schedule object.
+
+There are 
 
 # Interesting (Strange) Code to Highlight
 
