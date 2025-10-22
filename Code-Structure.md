@@ -1,5 +1,10 @@
 Bronson is a web application designed to be hosted in a UNIX environment. We use rust on the back-end and then vanilla JavaScript and HTML/CSS on the front-end. This page is intended to explain the general structure of the entire web application. As of writing this, things are still moving around a bit, we are reworking the back end as well to implement a database to manage our outgoing API calls and such.
 
+Revision TODO's:
+- Threading, refactored how we are handling requests and delegating back-end work. Now (almost) all backend requests pull relevant information out of the database. External data points are pulled in on a timer that updates the database.
+- Database structures have also been tweaked. Along with more substantial use of the Data Table, where we need to list those elements out. Some may be better suited for the rooms table.
+- More Admin Tools in the current build than this page has, one of which is the Alias table which impacts all incoming Data points.
+
 # Bronson's Runtime Environment
 
 Bronson requires some specific network configuration and placement. Along with a handful of dependencies. While developing Bronson we have primarily been using Linux machines, however the final release build is built inside of a container. Bronson makes use of an instance of postgres that needs to be properly configured. More information on this on the installation Wiki Page and the database section below. Our initial Containerfile builds an image of bronson_online after pulling the source code from GitHub. There is another repository within the organization called CFM_Code which is pulled in here as well. CFM_Code is the code/system configuration database for all our Crestron Systems on campus (including Legacy Systems). 
