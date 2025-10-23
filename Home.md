@@ -63,16 +63,35 @@ This application is a code database of all the programs running on our Crestron 
 
 # Admin Tools
 
+Within Bronson we have another set of tools for administrative purposes such as updating the technician schedules and the message on the dashboard. The complete list is as follows:
+
+- Message Editor
+- Schedule Editor
+- Database Editor
+- Alias Editor
+- Diagnostics
+
+### Schedule Editor
+
 <img align=left width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/f059f3b3-8281-47b8-a43f-3205d86b82a7" />
 
-Within Bronson we have another set of tools for administrative purposes such as updating the technician schedules and the message on the dashboard. The tech editor allows the user to drag over tiles to put a tech on or off the schedule for that time block (just clicking works too). Then they have to save their changes, Removing a technician prompts a new menu of names where you have to select the techs to remove and hit confirm. The ability to filter techs by name is present and so is the ability to add new techs and to export all of the techs into a csv file. In addition to all of this we also have a terminal for various commands.
+The Schedule Editor allows the user to drag over tiles to put a tech on or off the schedule for that time block (just clicking works too). Then they have to save their changes, Removing a technician prompts a new menu of names where you have to select the techs to remove and hit confirm. The ability to filter techs by name is present and so is the ability to add new techs and to export all of the techs into a csv file. In addition to all of this we also have a terminal for various commands.
+
+### Database Editor
+
+Room inventory changes, because of this, we have added a page to keep everything up-to date. The inventory count inside Bronson is critical for tools like JackNet to run correctly, It's how it knows what to look for. On this page there is a search bar for buildings (can search by acronym). Inside the building tile, you can update it's name, it's LSM friendly name. Along with it's zone assignment. Within the building tile, there is a drop down for the rooms table that opens a sub menu where you can change individual rooms and their inventory counts. In addition, there is also a button to check LSM for differences in item counts to seek out potential errors in both Bronson and LSM. This process is reused to make more detailed printouts in the diagnostics page described below. Changes here are highlighted (depending on type of change), changes made are tracked in the changelog at the top of the page for the user to review and verify their changes. In addition this page features a room schedule upload modal that allows the user to upload file reports from 25Live, our campus room scheduler. Unfortunately, we do not have formal API access to this platform so that is a bit of a complex process, within this wiki we have included a guide on how to pull this information from 25live and put into Bronson.
+
+### Alias Editor
+
+Next, we have the Alias Editor. This is a very important back-end feature that bridges the different naming schema from various platform to platform. Sometimes LSM or 25Live uses different naming schema, or abbreviations for a given building/room. Meaning reports/requests from them do not get properly assigned to it's destination in Bronson (it gets discarded). This page allows the end-user to assign a given room or building (that exists within Bronson). It is recommended to fill this page out as soon as possible after mounting Bronson. This will resolve conflicts when pulling from LSM requests and when uploading campus room schedules sourced from 25Live.
+
+### Diagnostics
+
+We also included a tool to look at the inventory in LSM and compare it to the data we are using in Bronson, this is to point out changes in either of the databases and inconsistencies. This uses data from JackNet in the database as well, the JackNet data is used to suggest which database needs updated. This is not an infallible analysis and it is recommended to physically check the rooms it marks and see which source is up to date. 
 
 <div align=center>
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/fb62198e-2fca-42e7-9e7a-05de887b7f75" />
 </div>
-
-We also included a tool to look at the inventory in LSM and compare it to the data we are using in Bronson, this is to point out changes in either of the databases and inconsistencies. This uses data from JackNet in the database as well, the JackNet data is used to suggest which database needs updated. This is not an infallible analysis and it is recommended to physically check the rooms it marks and see which source is up to date. 
-
 
 
 
